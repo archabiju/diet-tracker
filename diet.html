@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personal Diet & Health Tracker Form</title>
+   <link rel="stylesheet" href="diet.css">
+   <meta name = "viewport" content = "width=device-width, initial-scale = 1.0">
+</head>
+<body>
+  <script src="diet.js"></script>
+
+  <h1>Daily Diet Tracker Form</h1>
+<form id="dietForm" onsubmit="return handleFormSubmit();">
+
+
+<h1>Personal Diet & Wellness Tracker Form</h1>
+ <div class="habit-images">
+    <img src="https://cdn.pixabay.com/photo/2017/06/02/18/24/fruits-2367029_1280.jpg" alt="">
+    <img src="28271.jpg" alt="Healthy Food">
+    <img src="59281.jpg" alt="Running">
+  </div>
+
+
+<h2>👤 Personal Information</h2>
+<table>
+  <tr><td><b>Name:</td><td><input type="text" name="name"></td></tr>
+  <tr><td><b>Age:</td><td><input type="number" name="age"></td></tr>
+  <tr><td><b>Gender:</td><td>
+    <label><input type="radio" name="gender" value="Male"> Male</label>
+    <label><input type="radio" name="gender" value="Female"> Female</label>
+    <label><input type="radio" name="gender" value="Other"> Other</label>
+  </td></tr>
+  <tr><td><b>Height (cm):</td><td><input type="number" name="height"></td></tr>
+  <tr><td><b>Weight (kg):</td><td><input type="number" name="weight"></td></tr>
+</table>
+
+<h2>🥗 Dietary Preferences & Restrictions</h2>
+<table>
+  <tr><td><b>Food Preference:</b></td><td>
+    <label><input type="radio" name="foodtype" value="vegetarian"> Vegetarian</label>
+    <label><input type="radio" name="foodtype" value="non-vegetarian"> Non-Vegetarian</label>
+    <label><input type="radio" name="foodtype" value="eggetarian"> Eggetarian</label>
+    <label><input type="radio" name="foodtype" value="vegan"> Vegan</label>
+  </td></tr>
+  <tr><td><b>Food Allergies:</b></td><td>
+    <label><input type="checkbox" name="allergy" value="milk"> Milk</label>
+    <label><input type="checkbox" name="allergy" value="nuts"> Nuts</label>
+    <label><input type="checkbox" name="allergy" value="egg"> Egg</label>
+    <label><input type="checkbox" name="allergy" value="fish"> Fish</label>
+    <label><input type="checkbox" name="allergy" value="soy"> Soy</label>
+    <label><input type="checkbox" name="allergy" value="gluten"> Gluten</label>
+  </td></tr>
+</table>
+
+<h2>💊 Medical History</h2>
+<fieldset>
+  <legend><b>Medical Conditions</b></legend>
+  <label><input type="checkbox" name="medical" value="diabetes"> Diabetes</label>
+  <label><input type="checkbox" name="medical" value="thyroid"> Thyroid</label>
+  <label><input type="checkbox" name="medical" value="bp"> High Blood Pressure</label>
+  <label><input type="checkbox" name="medical" value="pcos"> PCOS/PCOD</label>
+  <label><input type="checkbox" name="medical" value="cholesterol"> High Cholesterol</label>
+  <label><input type="checkbox" name="medical" value="none"> None</label>
+</fieldset>
+
+<h2>⚙️ Lifestyle Patterns</h2>
+<table>
+  <tr><td><b>Sleep Duration (hrs):</b></td><td><input type="number" name="sleep"></td></tr>
+  <tr><td><b>Water Intake (litres/day):</b></td><td><input type="number" name="water"></td></tr>
+  <tr><td><b>Physical Activity:</b></td><td>
+    <label><input type="radio" name="activity" value="sedentary"> Sedentary</label>
+    <label><input type="radio" name="activity" value="moderate"> Moderate</label>
+    <label><input type="radio" name="activity" value="active"> Active</label>
+  </td></tr>
+</table>
+
+<h2>🎯 Health & Nutrition Goals</h2>
+<table>
+  <tr><td>Goals:</td><td>
+    <label><input type="checkbox" name="goal" value="weight_loss"> Weight Loss</label>
+    <label><input type="checkbox" name="goal" value="muscle_gain"> Muscle Gain</label>
+    <label><input type="checkbox" name="goal" value="general_health"> General Wellness</label>
+    <label><input type="checkbox" name="goal" value="energy"> Increase Energy</label>
+  </td></tr>
+</table>
+
+<h2>📝 Daily Diet Log</h2>
+<table>
+  <tr>
+    <th>Meal</th><th>Food Items</th><th>Calories</th>
+  </tr>
+
+  <tr>
+    <td><b>Breakfast</b></td>
+    <td>
+      <select name="breakfast_items" onchange="updateCalories(this, 'breakfast_calories')">
+        <option value="">--Select--</option>
+        <option value="idli">Idli</option>
+        <option value="dosa">Dosa</option>
+        <option value="poha">Poha</option>
+        <option value="oats">Oats</option>
+        <option value="eggs">Boiled Eggs</option>
+      </select>
+    </td>
+    <td><input type="number" name="breakfast_calories" readonly></td>
+  </tr>
+
+  <tr>
+    <td><b>Lunch</b></td>
+    <td>
+      <select name="lunch_items" onchange="updateCalories(this, 'lunch_calories')">
+        <option value="">--Select--</option>
+        <option value="rice_dal">Rice + Dal</option>
+        <option value="chapati_sabzi">Chapati + Sabzi</option>
+        <option value="salad">Salad</option>
+        <option value="biryani">Biryani</option>
+        <option value="curd_rice">Curd Rice</option>
+      </select>
+    </td>
+    <td><input type="number" name="lunch_calories" readonly></td>
+  </tr>
+
+  <tr>
+    <td><b>Evening Snacks</b></td>
+    <td>
+      <select name="evening_items" onchange="updateCalories(this, 'evening_calories')">
+        <option value="">--Select--</option>
+        <option value="tea_biscuits">Tea + Biscuits</option>
+        <option value="fruits">Fruits</option>
+        <option value="nuts">Nuts</option>
+        <option value="boiled_corn">Boiled Corn</option>
+        <option value="smoothie">Smoothie</option>
+      </select>
+    </td>
+    <td><input type="number" name="evening_calories" readonly></td>
+  </tr>
+
+  <tr>
+    <td><b>Dinner</b></td>
+    <td>
+      <select name="dinner_items" onchange="updateCalories(this, 'dinner_calories')">
+        <option value="">--Select--</option>
+        <option value="chapati_sabzi">Chapati + Sabzi</option>
+        <option value="khichdi">Khichdi</option>
+        <option value="soup">Soup</option>
+        <option value="grilled_chicken">Grilled Chicken</option>
+        <option value="rice_curry">Rice + Curry</option>
+      </select>
+    </td>
+    <td><input type="number" name="dinner_calories" readonly></td>
+  </tr>
+
+  <tr>
+    <td><strong><b>Total Calories</b></strong></td>
+    <td colspan="2"><input type="number" name="total_calories" readonly></td>
+  </tr>
+</table>
+
+<script src="diet.js"></script>
+
+</table>
+
+<button type="submit">Submit</button>
+<button type="button" onclick="resetForm()">Reset</button>
+
+
+<div class="developer-section">
+  <h3><b>About the Developer</b></h3>
+  <div class="polaroid-image">
+    <img src="ab.jpg" alt="My Photo" class="passport-photo">
+    <div class="container">
+      <p><strong>Archa Biju</strong></p>
+      <p>This form was developed by Archa Biju, a Software Engineer. It is designed for personal health tracking and to aid dietitians in creating customized plans.</p>
+    </div>
+  </div>
+</div>
+
+
+</form>
+
+</body>
+</html>

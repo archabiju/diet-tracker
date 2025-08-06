@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personal Diet Tracker</title>
+</head>
+<body style="font-family: Arial, sans-serif; background: linear-gradient(to bottom right, #f0fff0, #e0f7ff); padding: 30px;">
+
+  <center>
+    <div style="background: linear-gradient(to right, #fdfd8a, #78d8df); padding: 15px; text-align: center;">
+    <h2 style="margin: 0; color: #333333;">📋 Daily  Diet Tracker Form</h2>
+  </div>
+    <form style="background: rgb(250, 255, 185); padding: 25px; border-radius: 15px; width: 75%; box-shadow: 0px 0px 10px lightgray;">
+
+      <!-- Basic Details -->
+       <h3 style="color: #006699;">Basic details</h3>
+      <table border="0" cellpadding="10" style="width: 100%;">
+        <tr>
+          <td style="width: 25%;"><b> Name:</b></td>
+          <td><input type="text" name="name" required style="width: 100%;"></td>
+          <td style="width: 25%;"><b>Date of Birth:</b></td>
+          <td><input type="date" name="dob" required style="width: 100%;"></td>
+        </tr>
+        <tr>
+          <td><b>Age:</b></td>
+          <td><input type="number" name="age" required style="width: 100%;"></td>
+          <td><b>Weight (kg):</b></td>
+          <td><input type="number" name="weight" style="width: 100%;"></td>
+        </tr>
+        <tr>
+          <td><b>Health Issues:</b></td>
+          <td colspan="3"><input type="text" name="health_issues" style="width: 100%;" placeholder="E.g., Diabetes, BP, None..."></td>
+        </tr>
+        <tr>
+          <<tr>
+  <td><b>Food Preference:</b></td>
+  <td colspan="3">
+    <label><input type="radio" name="foodtype" value="vegetarian"><b> Vegetarian</label>
+    &nbsp;&nbsp;&nbsp;
+    <label><input type="radio" name="foodtype" value="non-vegetarian"><b> Non-Vegetarian</label>
+  </td>
+</tr>
+
+</tr>
+      </table>
+
+      <br>
+      <h3 style="color: #006699;"> Meals and Calories</h3>
+      <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse; text-align: center;">
+        <tr style="background: #e0f7fa;">
+          <th>Meal</th>
+          <th>Food Item</th>
+          <th>Quantity</th>
+          <th>Calories</th>
+        </tr>
+        <tr>
+          <td>Breakfast</td>
+          <td>
+            <select onchange="calculateCalories(this, 'breakfast_cal')" id="breakfast_food" style="width: 100%;">
+              <option value="0">--Select--</option>
+              <option value="250">Idli</option>
+              <option value="300">Dosa</option>
+              <option value="150">Boiled Egg</option>
+              <option value="100">Banana</option>
+            </select>
+          </td>
+          <td><input type="number" value="1" id="breakfast_qty" onchange="calculateCalories(document.getElementById('breakfast_food'), 'breakfast_cal')" style="width: 100%;"></td>
+          <td><input type="number" id="breakfast_cal" readonly style="width: 100%;"></td>
+        </tr>
+        <tr>
+          <td>Lunch</td>
+          <td>
+            <select onchange="calculateCalories(this, 'lunch_cal')" id="lunch_food" style="width: 100%;">
+              <option value="0">--Select--</option>
+              <option value="400">Rice & Dal</option>
+              <option value="350">Chapati & Sabzi</option>
+              <option value="500">Biryani</option>
+            </select>
+          </td>
+          <td><input type="number" value="1" id="lunch_qty" onchange="calculateCalories(document.getElementById('lunch_food'), 'lunch_cal')" style="width: 100%;"></td>
+          <td><input type="number" id="lunch_cal" readonly style="width: 100%;"></td>
+        </tr>
+        <tr>
+          <td>Snacks</td>
+          <td>
+            <select onchange="calculateCalories(this, 'snacks_cal')" id="snacks_food" style="width: 100%;">
+              <option value="0">--Select--</option>
+              <option value="200">Tea & Biscuits</option>
+              <option value="150">Fruits</option>
+              <option value="100">Nuts</option>
+            </select>
+          </td>
+          <td><input type="number" value="1" id="snacks_qty" onchange="calculateCalories(document.getElementById('snacks_food'), 'snacks_cal')" style="width: 100%;"></td>
+          <td><input type="number" id="snacks_cal" readonly style="width: 100%;"></td>
+        </tr>
+        <tr>
+          <td>Dinner</td>
+          <td>
+            <select onchange="calculateCalories(this, 'dinner_cal')" id="dinner_food" style="width: 100%;">
+              <option value="0">--Select--</option>
+              <option value="350">Rice & Sambar</option>
+              <option value="300">Chapati & Dal</option>
+              <option value="400">Vegetable Pulao</option>
+            </select>
+          </td>
+          <td><input type="number" value="1" id="dinner_qty" onchange="calculateCalories(document.getElementById('dinner_food'), 'dinner_cal')" style="width: 100%;"></td>
+          <td><input type="number" id="dinner_cal" readonly style="width: 100%;"></td>
+        </tr>
+        <tr style="background: #f0fff0;">
+          <td colspan="3" align="right"><b>Total Calories:</b></td>
+          <td><input type="number" id="total_calories" readonly style="background: #f9f9f9; font-weight: bold; width: 100%; color: #d9534f;"></td>
+        </tr>
+      </table>
+
+      <br>
+      <!-- Notes -->
+      <b>📝 Suggestions:</b><br>
+      <textarea name="notes" rows="2" cols="60" placeholder="E.g., Felt tired, digestion good, skipped snacks..." style="width: 100%; border-radius: 5px;"></textarea>
+      <br><br>
+
+      <!-- Buttons -->
+      <input type="submit" value="Submit" style="padding: 10px 20px; background: #3cb371; color: white; border: none; border-radius: 5px;">
+      <input type="reset" value="Reset" style="padding: 10px 20px; background: #ff9999; color: white; border: none; border-radius: 5px; margin-left: 10px;">
+    </form>
+  </center>
+
+  <script>
+    function calculateCalories(selectElement, calFieldId) {
+      var caloriesPerItem = parseInt(selectElement.value);
+      var qtyId = selectElement.id.replace('food', 'qty');
+      var qty = document.getElementById(qtyId).value;
+      var total = caloriesPerItem * qty;
+      document.getElementById(calFieldId).value = total;
+      updateTotalCalories();
+    }
+
+    function updateTotalCalories() {
+      var total = 0;
+      ['breakfast_cal', 'lunch_cal', 'snacks_cal', 'dinner_cal'].forEach(id => {
+        total += parseInt(document.getElementById(id).value || 0);
+      });
+      document.getElementById('total_calories').value = total;
+    }
+  </script>
+
+</body>
+</html>
